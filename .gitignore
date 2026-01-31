@@ -1,0 +1,47 @@
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Documentation files
+*.docx
+
+# Log files
+*.log
+
+# JSON files
+*.json
+
+# Checkpoint files
+checkpoint_*.docx
+
+# Temporary files
+*.tmp
+*.temp
+
+# OS generated files
+Thumbs.db
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# Test files
+pytest_cache/
+.coverage
+
+# Local development
+local/
+output/

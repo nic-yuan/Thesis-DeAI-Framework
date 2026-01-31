@@ -1,0 +1,20 @@
+# 核心依赖
+python-docx==0.8.11
+psutil==5.9.8
+sentence-transformers==3.0.1
+python-dotenv==1.0.0
+
+# 可选依赖
+spacy==3.7.5
+
+# Spacy 中文模型（需要单独安装）
+# 安装命令：python -m spacy download zh_core_web_sm
+
+# 其他可能需要的依赖
+numpy==1.26.4
+scikit-learn==1.4.2
+
+# 开发依赖
+pytest==8.2.0
+black==24.4.2
+flake8==7.0.0

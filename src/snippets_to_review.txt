@@ -1,0 +1,341 @@
+# 值得保留的代码片段
+
+# 从 thesis_deai_v3.py 提取的动态并发调整逻辑
+def get_optimal_concurrency():
+    """动态计算最佳并发数"""
+    try:
+        # 获取CPU核心数
+        cpu_count = psutil.cpu_count(logical=False)
+        # 获取可用内存（GB）
+        available_memory = psutil.virtual_memory().available / (1024 ** 3)
+        
+        # 基础并发数 = CPU核心数
+        base_concurrency = max(1, cpu_count)
+        
+        # 根据内存调整
+        if available_memory < 4:
+            # 内存不足，减少并发
+            return max(1, base_concurrency // 2)
+        elif available_memory > 16:
+            # 内存充足，增加并发
+            return min(base_concurrency * 2, 8)  # 最多8个并发
+        else:
+            # 内存适中，使用基础并发
+            return min(base_concurrency, 4)  # 最多4个并发
+    except Exception:
+        # 获取系统信息失败，使用默认值
+        return DEFAULT_MAX_CONCURRENT_CHUNKS
+
+class ThesisDeAISystem:
+    """论文降AI处理系统"""
+    
+    def __init__(self, llm_client=None):
+        # 初始化LLM客户端
+        self.llm_client = llm_client
+        
+        # 初始化各个模块
+        self.parser = FileParser(None)
+        self.protector = ThesisAnchorProtector()
+        self.reconstructor = NonlinearReconstructionEngine(llm_client=self.llm_client)
+        self.auditor = DualAuditGateway()
+        self.optimizer = IterativeOptimizationController(self.reconstructor, self.auditor)
+        
+        # 动态计算最佳并发数
+        self.max_concurrent_chunks = get_optimal_concurrency()
+        print(f"动态计算的最佳并发数: {self.max_concurrent_chunks}
+
+# 从 thesis_deai_v4.py 提取的动态并发调整逻辑
+def get_optimal_concurrency():
+    """动态计算最佳并发数"""
+    try:
+        # 获取CPU核心数
+        cpu_count = psutil.cpu_count(logical=False)
+        # 获取可用内存（GB）
+        available_memory = psutil.virtual_memory().available / (1024 ** 3)
+        
+        # 基础并发数 = CPU核心数
+        base_concurrency = max(1, cpu_count)
+        
+        # 根据内存调整
+        if available_memory < 4:
+            # 内存不足，减少并发
+            return max(1, base_concurrency // 2)
+        elif available_memory > 16:
+            # 内存充足，增加并发
+            return min(base_concurrency * 2, 8)  # 最多8个并发
+        else:
+            # 内存适中，使用基础并发
+            return min(base_concurrency, 4)  # 最多4个并发
+    except Exception:
+        # 获取系统信息失败，使用默认值
+        return DEFAULT_MAX_CONCURRENT_CHUNKS
+
+class ProgressBar:
+    """进度条类"""
+    
+    def __init__(self, total, prefix='', suffix='', length=50, fill='█'):
+        self.total = total
+        self.prefix = prefix
+        self.suffix = suffix
+        self.length = length
+        self.fill = fill
+        self.start_time = time.time()
+    
+    def update(self, iteration):
+        """更新进度条"""
+        percent = (iteration / float(self.total)) * 100
+        filled_length = int(self.length * iteration // self.total)
+        bar = self.fill * filled_length + '-' * (self.length - filled_length)
+        elapsed_time = time.time() - self.start_time
+        eta = elapsed_time * (self.total / iteration - 1) if iteration > 0 else 0
+        print(f'\r{self.prefix}
+
+# 从 thesis_deai_v5.py 提取的动态并发调整逻辑
+def get_optimal_concurrency():
+    """动态计算最佳并发数"""
+    try:
+        # 获取CPU核心数
+        cpu_count = psutil.cpu_count(logical=False)
+        # 获取可用内存（GB）
+        available_memory = psutil.virtual_memory().available / (1024 ** 3)
+        
+        # 基础并发数 = CPU核心数
+        base_concurrency = max(1, cpu_count)
+        
+        # 根据内存调整
+        if available_memory < 4:
+            # 内存不足，减少并发
+            return max(1, base_concurrency // 2)
+        elif available_memory > 16:
+            # 内存充足，增加并发
+            return min(base_concurrency * 2, 8)  # 最多8个并发
+        else:
+            # 内存适中，使用基础并发
+            return min(base_concurrency, 4)  # 最多4个并发
+    except Exception:
+        # 获取系统信息失败，使用默认值
+        return DEFAULT_MAX_CONCURRENT_CHUNKS
+
+class ProgressBar:
+    """进度条类"""
+    
+    def __init__(self, total, prefix='', suffix='', length=50, fill='█'):
+        self.total = total
+        self.prefix = prefix
+        self.suffix = suffix
+        self.length = length
+        self.fill = fill
+        self.start_time = time.time()
+        self.last_update = time.time()
+    
+    def update(self, iteration):
+        """更新进度条"""
+        current_time = time.time()
+        # 限制更新频率，避免过多输出
+        if current_time - self.last_update < 0.1 and iteration < self.total:
+            return
+        
+        self.last_update = current_time
+        
+        percent = (iteration / float(self.total)) * 100
+        filled_length = int(self.length * iteration // self.total)
+        bar = self.fill * filled_length + '-' * (self.length - filled_length)
+        elapsed_time = current_time - self.start_time
+        eta = elapsed_time * (self.total / iteration - 1) if iteration > 0 else 0
+        
+        # 动态调整输出格式
+        print(f'\r{self.prefix}
+
+# 从 thesis_deai_v6.py 提取的动态并发调整逻辑
+def get_optimal_concurrency():
+    """动态计算最佳并发数"""
+    try:
+        # 获取CPU核心数
+        cpu_count = psutil.cpu_count(logical=False)
+        # 获取可用内存（GB）
+        available_memory = psutil.virtual_memory().available / (1024 ** 3)
+        
+        # 基础并发数 = CPU核心数
+        base_concurrency = max(1, cpu_count)
+        
+        # 根据内存调整
+        if available_memory < 4:
+            # 内存不足，减少并发
+            return max(1, base_concurrency // 2)
+        elif available_memory > 16:
+            # 内存充足，增加并发
+            return min(base_concurrency * 2, 8)  # 最多8个并发
+        else:
+            # 内存适中，使用基础并发
+            return min(base_concurrency, 4)  # 最多4个并发
+    except Exception:
+        # 获取系统信息失败，使用默认值
+        return DEFAULT_MAX_CONCURRENT_CHUNKS
+
+class ProgressBar:
+    """进度条类"""
+    
+    def __init__(self, total, prefix='', suffix='', length=50, fill='█'):
+        self.total = total
+        self.prefix = prefix
+        self.suffix = suffix
+        self.length = length
+        self.fill = fill
+        self.start_time = time.time()
+        self.last_update = time.time()
+    
+    def update(self, iteration):
+        """更新进度条"""
+        current_time = time.time()
+        # 限制更新频率，避免过多输出
+        if current_time - self.last_update < 0.1 and iteration < self.total:
+            return
+        
+        self.last_update = current_time
+        
+        percent = (iteration / float(self.total)) * 100
+        filled_length = int(self.length * iteration // self.total)
+        bar = self.fill * filled_length + '-' * (self.length - filled_length)
+        elapsed_time = current_time - self.start_time
+        eta = elapsed_time * (self.total / iteration - 1) if iteration > 0 else 0
+        
+        # 动态调整输出格式
+        print(f'\r{self.prefix}
+
+# 从 thesis_deai_v7.py 提取的动态并发调整逻辑
+def get_optimal_concurrency():
+    """动态计算最佳并发数"""
+    try:
+        # 获取CPU核心数
+        cpu_count = psutil.cpu_count(logical=False)
+        # 获取可用内存（GB）
+        available_memory = psutil.virtual_memory().available / (1024 ** 3)
+        
+        # 基础并发数 = CPU核心数
+        base_concurrency = max(1, cpu_count)
+        
+        # 根据内存调整
+        if available_memory < 4:
+            # 内存不足，减少并发
+            return max(1, base_concurrency // 2)
+        elif available_memory > 16:
+            # 内存充足，增加并发
+            return min(base_concurrency * 2, 8)  # 最多8个并发
+        else:
+            # 内存适中，使用基础并发
+            return min(base_concurrency, 4)  # 最多4个并发
+    except Exception:
+        # 获取系统信息失败，使用默认值
+        return DEFAULT_MAX_CONCURRENT_CHUNKS
+
+class ProgressBar:
+    """进度条类"""
+    
+    def __init__(self, total, prefix='', suffix='', length=50, fill='█'):
+        self.total = total
+        self.prefix = prefix
+        self.suffix = suffix
+        self.length = length
+        self.fill = fill
+        self.start_time = time.time()
+        self.last_update = time.time()
+    
+    def update(self, iteration):
+        """更新进度条"""
+        current_time = time.time()
+        # 限制更新频率，避免过多输出
+        if current_time - self.last_update < 0.1 and iteration < self.total:
+            return
+        
+        self.last_update = current_time
+        
+        percent = (iteration / float(self.total)) * 100
+        filled_length = int(self.length * iteration // self.total)
+        bar = self.fill * filled_length + '-' * (self.length - filled_length)
+        elapsed_time = current_time - self.start_time
+        eta = elapsed_time * (self.total / iteration - 1) if iteration > 0 else 0
+        
+        # 动态调整输出格式
+        print(f'\r{self.prefix}
+
+# 从 thesis_deai_v8.py 提取的动态并发调整逻辑
+def get_optimal_concurrency():
+    """动态计算最佳并发数"""
+    try:
+        # 获取CPU核心数
+        cpu_count = psutil.cpu_count(logical=False)
+        # 获取可用内存（GB）
+        available_memory = psutil.virtual_memory().available / (1024 ** 3)
+        
+        # 基础并发数 = CPU核心数
+        base_concurrency = max(1, cpu_count)
+        
+        # 根据内存调整
+        if available_memory < 4:
+            # 内存不足，减少并发
+            return max(1, base_concurrency // 2)
+        elif available_memory > 16:
+            # 内存充足，增加并发
+            return min(base_concurrency * 2, 8)  # 最多8个并发
+        else:
+            # 内存适中，使用基础并发
+            return min(base_concurrency, 4)  # 最多4个并发
+    except Exception:
+        # 获取系统信息失败，使用默认值
+        return DEFAULT_MAX_CONCURRENT_CHUNKS
+
+class ProgressBar:
+    """进度条类"""
+    
+    def __init__(self, total, prefix='', suffix='', length=50, fill='█'):
+        self.total = total
+        self.prefix = prefix
+        self.suffix = suffix
+        self.length = length
+        self.fill = fill
+        self.start_time = time.time()
+        self.last_update = time.time()
+    
+    def update(self, iteration):
+        """更新进度条"""
+        current_time = time.time()
+        # 限制更新频率，避免过多输出
+        if current_time - self.last_update < 0.1 and iteration < self.total:
+            return
+        
+        self.last_update = current_time
+        
+        percent = (iteration / float(self.total)) * 100
+        filled_length = int(self.length * iteration // self.total)
+        bar = self.fill * filled_length + '-' * (self.length - filled_length)
+        elapsed_time = current_time - self.start_time
+        eta = elapsed_time * (self.total / iteration - 1) if iteration > 0 else 0
+        
+        # 动态调整输出格式
+        print(f'\r{self.prefix}
+
+# 从 thesis_deai_v9.py 提取的动态并发调整逻辑
+def get_optimal_concurrency():
+    """动态计算最佳并发数"""
+    try:
+        # 获取CPU核心数
+        cpu_count = psutil.cpu_count(logical=False)
+        # 获取可用内存（GB）
+        available_memory = psutil.virtual_memory().available / (1024 ** 3)
+        
+        # 基础并发数 = CPU核心数
+        base_concurrency = max(1, cpu_count)
+        
+        # 根据内存调整
+        if available_memory < 4:
+            # 内存不足，减少并发
+            return max(1, base_concurrency // 2)
+        elif available_memory > 16:
+            # 内存充足，增加并发
+            return min(base_concurrency * 2, config_manager.get('concurrency.max', 8))
+        else:
+            # 内存适中，使用基础并发
+            return min(base_concurrency, 4)
+    except Exception as e:
+        logger.error(f"计算最佳并发数失败: {e}
+
